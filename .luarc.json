@@ -1,0 +1,20 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime.version": "Lua 5.1",
+    "workspace.ignoreDir": [
+        ".git",
+        ".venv",
+        "Libs",
+        "tests",
+        "tools",
+        "dist",
+        ".release"
+    ],
+    "diagnostics.globals": [
+        "NoDotsCustomDB",
+        "NoDotsCustom_OnCompartmentClick",
+        "SLASH_NODOTSCUSTOM1",
+        "SLASH_NODOTSCUSTOM2",
+        "SlashCmdList"
+    ]
+}
