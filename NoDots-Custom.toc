@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: NoDots-Custom
+## Notes: Hides the blue notification dots on the micro menu, per button. /ndc for options.
+## Author: Talotan
+## Version: 1.0.0
+## Category: Interface Enhancements
+## SavedVariables: NoDotsCustomDB
+## AddonCompartmentFunc: NoDotsCustom_OnCompartmentClick
+
+Core.lua
+Options.lua
