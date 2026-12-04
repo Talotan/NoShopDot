@@ -149,4 +149,3 @@ function ns.ToggleOptions()
     end
     f:SetShown(not f:IsShown())
 end
-

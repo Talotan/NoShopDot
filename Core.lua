@@ -57,7 +57,9 @@ function ns.Buttons()
     end
     local menu = _G.MicroMenu
     if type(menu) == "table" and menu.GetChildren then
-        local ok, children = pcall(function() return { menu:GetChildren() } end)
+        local ok, children = pcall(function()
+            return { menu:GetChildren() }
+        end)
         if ok then
             for _, child in ipairs(children) do
                 local name = nameOf(child)
@@ -95,14 +97,20 @@ local loader = CreateFrame("Frame")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function(self)
     self:UnregisterEvent("PLAYER_LOGIN")
-    if type(NoDotsCustomDB) ~= "table" then NoDotsCustomDB = {} end
-    if type(NoDotsCustomDB.hide) ~= "table" then NoDotsCustomDB.hide = {} end
+    if type(NoDotsCustomDB) ~= "table" then
+        NoDotsCustomDB = {}
+    end
+    if type(NoDotsCustomDB.hide) ~= "table" then
+        NoDotsCustomDB.hide = {}
+    end
     ns.ready = true
     pcall(ns.Apply)
 end)
 
 local function open()
-    if not ns.ready then return end
+    if not ns.ready then
+        return
+    end
     local ok, err = pcall(ns.ToggleOptions)
     if not ok and not ns.warned then
         ns.warned = true
@@ -114,7 +122,7 @@ SLASH_NODOTSCUSTOM1 = "/nodotscustom"
 SLASH_NODOTSCUSTOM2 = "/ndc"
 SlashCmdList.NODOTSCUSTOM = open
 
--- Addon compartment (## AddonCompartmentFunc)
-function NoDotsCustom_OnCompartmentClick()
+-- Addon compartment (## AddonCompartmentFunc; the kit takes it over when Core adopts it)
+function NoDotsCustom_OnAddonCompartmentClick()
     open()
 end
