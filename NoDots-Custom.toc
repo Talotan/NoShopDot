@@ -2,7 +2,7 @@
 ## Title: NoDots-Custom
 ## Notes: Hides the blue notification dots on the micro menu, per button. /ndc for options.
 ## Author: Talotan
-## Version: 1.0.0
+## Version: 1.1.0
 ## Category: Interface Enhancements
 ## X-License: GPL-3.0-or-later
 ## IconTexture: Interface\Icons\INV_Misc_Eye_01

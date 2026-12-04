@@ -1,10 +1,14 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- NoDots-Custom: NoDots with a per-button choice of which micro menu dots to hide.
+-- NoDots-Custom: pick which micro menu buttons lose their blue notification dot (forever-kit tier 1).
 --
--- Same mechanism as NoDots: each micro button's dot is its NotificationOverlay frame, which Blizzard only shows or
--- hides. Zeroing its alpha hides the dot without changing Blizzard's logic; nothing is hooked and no field is written
--- onto a Blizzard frame. Runs once at login and again only when a tickbox changes. No OnUpdate, no events after login.
+-- Why touching a Blizzard frame is safe here (the hiding-addon exception, forever-addon skill restrictions.md):
+-- each micro button's dot is its NotificationOverlay frame (Blizzard_MicroMenu). It isn't protected, and Blizzard
+-- only ever calls SetShown/IsShown on it, never SetAlpha, so zeroing its alpha hides the dot without changing
+-- Blizzard's logic: HasNotification() still reads IsShown(). Nothing is hooked, hidden or re-scripted, and no field
+-- is written. We write alpha only to the dots the player hides, every write is under pcall, and a dot the player
+-- unticks gets back exactly the alpha it had before we touched it, once. A dot left ticked off is never written.
 local ADDON, ns = ...
+local kit = ns.kit
 
 -- Forever's micro buttons in menu order, with their labels for the options window. Named lookups cover a UI addon
 -- that reparents the buttons; MicroMenu's children cover any button not listed here.
@@ -18,7 +22,6 @@ ns.BUTTONS = {
     { "QuestLogMicroButton", "Quest log" },
     { "HousingMicroButton", "Housing" },
     { "GuildMicroButton", "Guild" },
-    { "SocialsMicroButton", "Social" },
     { "LFDMicroButton", "Group finder" },
     { "PVPMicroButton", "Player vs. player" },
     { "CollectionsMicroButton", "Collections" },
@@ -28,6 +31,8 @@ ns.BUTTONS = {
     { "MainMenuMicroButton", "Game menu" },
     { "HelpMicroButton", "Help" },
 }
+
+local ICON = "Interface\\Icons\\INV_Misc_Eye_01"
 
 local function overlayOf(button)
     local overlay = type(button) == "table" and button.NotificationOverlay
@@ -39,7 +44,7 @@ end
 local function nameOf(frame)
     if type(frame) == "table" and frame.GetName then
         local ok, name = pcall(frame.GetName, frame)
-        if ok and type(name) == "string" and not (issecretvalue and issecretvalue(name)) then
+        if ok and type(name) == "string" and not kit.IsSecret(name) then
             return name
         end
     end
@@ -50,7 +55,7 @@ function ns.Buttons()
     local list, seen = {}, {}
     for _, entry in ipairs(ns.BUTTONS) do
         local button = _G[entry[1]]
-        if overlayOf(button) then
+        if overlayOf(button) and not seen[button] then
             list[#list + 1] = { entry[1], entry[2], button }
             seen[button] = true
         end
@@ -73,56 +78,103 @@ function ns.Buttons()
     return list
 end
 
--- Every dot is hidden unless the player unticked it (saved as false), so new buttons start hidden too.
+-- Every dot is hidden unless the player unticked it (db.shown[name] = true), so new buttons start hidden too.
 function ns.IsHidden(name)
-    return NoDotsCustomDB.hide[name] ~= false
+    return not (ns.db and ns.db.shown[name] == true)
 end
 
 function ns.SetHidden(name, hide)
-    if hide then
-        NoDotsCustomDB.hide[name] = nil
-    else
-        NoDotsCustomDB.hide[name] = false
-    end
+    ns.db.shown[name] = (not hide) or nil
     ns.Apply()
 end
 
+-- overlay -> the alpha it had before we zeroed it. Only these overlays are ever written again.
+local changed = {}
+
 function ns.Apply()
-    for _, entry in ipairs(ns.Buttons()) do
-        pcall(entry[3].NotificationOverlay.SetAlpha, entry[3].NotificationOverlay, ns.IsHidden(entry[1]) and 0 or 1)
-    end
-end
-
-local loader = CreateFrame("Frame")
-loader:RegisterEvent("PLAYER_LOGIN")
-loader:SetScript("OnEvent", function(self)
-    self:UnregisterEvent("PLAYER_LOGIN")
-    if type(NoDotsCustomDB) ~= "table" then
-        NoDotsCustomDB = {}
-    end
-    if type(NoDotsCustomDB.hide) ~= "table" then
-        NoDotsCustomDB.hide = {}
-    end
-    ns.ready = true
-    pcall(ns.Apply)
-end)
-
-local function open()
-    if not ns.ready then
+    if ns.overridden or not ns.db then
         return
     end
-    local ok, err = pcall(ns.ToggleOptions)
-    if not ok and not ns.warned then
-        ns.warned = true
-        print("|cffffd100" .. ADDON .. "|r: options failed to open: " .. tostring(err))
+    for _, entry in ipairs(ns.Buttons()) do
+        local overlay = entry[3].NotificationOverlay
+        if ns.IsHidden(entry[1]) then
+            if changed[overlay] == nil then
+                local ok, alpha = pcall(overlay.GetAlpha, overlay)
+                changed[overlay] = kit.Num(ok and alpha, 1)
+                pcall(overlay.SetAlpha, overlay, 0)
+            end
+        elseif changed[overlay] ~= nil then
+            pcall(overlay.SetAlpha, overlay, changed[overlay])
+            changed[overlay] = nil
+        end
     end
 end
 
-SLASH_NODOTSCUSTOM1 = "/nodotscustom"
-SLASH_NODOTSCUSTOM2 = "/ndc"
-SlashCmdList.NODOTSCUSTOM = open
-
--- Addon compartment (## AddonCompartmentFunc; the kit takes it over when Core adopts it)
-function NoDotsCustom_OnAddonCompartmentClick()
-    open()
+local function hiddenCount()
+    local list, n = ns.Buttons(), 0
+    for _, entry in ipairs(list) do
+        if ns.IsHidden(entry[1]) then
+            n = n + 1
+        end
+    end
+    return n, #list
 end
+
+local function stateLine()
+    if ns.overridden then
+        return "Off: NoDots is enabled and hides every dot"
+    end
+    return string.format("%d of %d dots hidden", hiddenCount())
+end
+
+kit.OnLoad(function()
+    ns.db = kit.InitDB({
+        name = "NoDotsCustomDB",
+        schema = 2,
+        defaults = { shown = {} },
+        keep = { "optionsPos" },
+        migrations = {
+            -- 1.0.0 saved hide[name] = false for a dot the player wanted shown (absent meant hidden).
+            [2] = function(db)
+                if type(db.shown) ~= "table" then
+                    db.shown = {}
+                end
+                if type(db.hide) == "table" then
+                    for name, value in pairs(db.hide) do
+                        if value == false and type(name) == "string" then
+                            db.shown[name] = true
+                        end
+                    end
+                end
+                db.hide = nil
+            end,
+        },
+    })
+    kit.InitSlash({
+        commands = { "/ndc", "/nodotscustom" },
+        open = function()
+            ns.ToggleOptions()
+        end,
+    })
+    kit.InitMinimap({
+        icon = ICON,
+        button = false,
+        left = function()
+            ns.ToggleOptions()
+        end,
+        state = stateLine,
+    })
+    kit.AddStatus(function()
+        return "Dots: " .. stateLine()
+    end)
+end)
+
+-- Every addon has loaded by PLAYER_LOGIN. NoDots hides every dot; if it is on, we stand aside so the two never fight.
+kit.Once("PLAYER_LOGIN", function()
+    if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("NoDots") then
+        ns.overridden = true
+        kit.Print("NoDots is also enabled and hides every dot, so this does nothing. Turn one off in the AddOns list.")
+        return
+    end
+    ns.Apply()
+end)

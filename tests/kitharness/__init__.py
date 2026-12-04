@@ -171,8 +171,11 @@ class Addon:
         return self.STUB.secret(value)
 
     def slash(self, line: str, command: str | None = None):
-        """Run a slash command line as the chat box would: '/name args' (command = the SlashCmdList key)."""
-        key = command or self.name.upper()
+        """Call the slash handler as the game does: with the text after the command (`slash("status")` = `/name status`).
+
+        command = the SlashCmdList key (default: kit.id upper-cased).
+        """
+        key = command or re.sub(r"[^A-Za-z0-9_]", "", self.name).upper()  # kit.id upper-cased
         handler = self.G.SlashCmdList[key]
         if handler is None:
             raise KeyError(f"SlashCmdList.{key} is not registered")

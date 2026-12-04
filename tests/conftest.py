@@ -3,6 +3,7 @@
 
 Each test gets a fresh Lua 5.1 runtime over the strict WoW stub with the addon's .toc files ready to load:
 `addon.login()` loads them and fires ADDON_LOADED, PLAYER_LOGIN and PLAYER_ENTERING_WORLD.
+tests/micromenu.lua stubs Forever's micro menu (buttons with their NotificationOverlay dots).
 """
 
 from pathlib import Path
@@ -15,4 +16,4 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.fixture
 def addon():
-    return Addon(ROOT)
+    return Addon(ROOT, layers=[ROOT / "tests" / "micromenu.lua"])

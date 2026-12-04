@@ -32,7 +32,7 @@
     "Kit/UI.lua": "4baad3fcd00bcca8a79ea252583a99ea38d5aca1385a0735990d71f70e109966",
     "Kit/Window.lua": "8a4bc5c2e66e259db823695bc2c33af1dc80a67998ae7c310c92707d32bfac8e",
     "stylua.toml": "b0e865736d96e8bfa1761332f4f197425fced1ce0df49ec65ee4593a23337133",
-    "tests/kitharness/__init__.py": "d7a787d7a96d0b322bcffc5d251c6f2b8e181a0edbf1a985a5ffb315665f8742",
+    "tests/kitharness/__init__.py": "24d26e6ba48f3c47d4dbd161035448ae2273569fc6e30d0c030a7b5ceff09a3f",
     "tests/kitharness/check.py": "c95d11a8dd762d5e13adc6e33b616e6151e3c8b58bdd598ea386aace4ef67598",
     "tests/kitharness/secret.lua": "35d8bf4f5b4989d4ea34597bfd48ccf50cb7ed00a3f9f90c654f9a514eda70f1",
     "tests/kitharness/wowstub.lua": "863f9e9a51a3abbfb8fd63148d7395cb3e0af208464f8022ea0a54e4e38c5d90"
