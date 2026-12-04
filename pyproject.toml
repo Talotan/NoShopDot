@@ -1,0 +1,19 @@
+[project]
+name = "nodots-custom"
+version = "0.0.0" # the addon's version lives only in its .toc
+description = "Dev tooling for the NoDots-Custom WoW addon (tests and tools; the addon itself is Lua)"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "lupa",
+    "forever-lint==0.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

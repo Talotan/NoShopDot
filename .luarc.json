@@ -12,9 +12,11 @@
     ],
     "diagnostics.globals": [
         "NoDotsCustomDB",
-        "NoDotsCustom_OnCompartmentClick",
+        "NoDotsCustomStatusFrame",
+        "NoDotsCustom_OnAddonCompartmentClick",
+        "NoDotsCustom_OnAddonCompartmentEnter",
+        "NoDotsCustom_OnAddonCompartmentLeave",
         "SLASH_NODOTSCUSTOM1",
-        "SLASH_NODOTSCUSTOM2",
-        "SlashCmdList"
+        "SLASH_NODOTSCUSTOM2"
     ]
 }

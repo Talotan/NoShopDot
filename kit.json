@@ -1,0 +1,40 @@
+{
+  "kit": "0.1.0",
+  "tier": 1,
+  "modules": [
+    "Kit",
+    "Safe",
+    "Log",
+    "Secret",
+    "Events",
+    "Driver",
+    "DB",
+    "Slash",
+    "Window",
+    "Status",
+    "UI",
+    "Minimap"
+  ],
+  "files": {
+    ".luacheck/forever.lua": "2f2c02fc3ec6d40f8d5166dfaba5044ea6c70b092784a925ed61ba6b7086e36e",
+    ".styluaignore": "9849111106fee4cb861a5b86560e486cf4b0a690d97336d97e3066fd27885246",
+    "Kit/DB.lua": "f706fd3e31d83de619dc321a68018e91845778be3e47e8cbd8ab017f17476e8b",
+    "Kit/Driver.lua": "403e69b98b6cb940b200bf964f195113a70a706bfb9645277ce563d88297148c",
+    "Kit/Events.lua": "5c2f02608beecb7dc9d96d44a08c4801a376fb29e9d5f9ec044c9f0d2394312d",
+    "Kit/Kit.lua": "abd75e3d70daa9bd4fec87e2e149fd3f5725ffbe1b666387eac1c1d2c22f22e8",
+    "Kit/Log.lua": "e9f23f762aecf513a6fe2e9a3353e34c3b1ae06a4c6677d4d0cc9f12587d9102",
+    "Kit/Minimap.lua": "156018555410d0a9cb3ef09863b42246e6974b08e79e19b18db6d0729ea4e5e9",
+    "Kit/Safe.lua": "e28b265de840b3bf21f4f257bc5a97cf311df2b8a5337d2706c1ee9898a49a30",
+    "Kit/Secret.lua": "98204f556492a5e09927de63b2224497dcfb5205c9e6c4a41cc9b00be523c39f",
+    "Kit/Slash.lua": "f9043af1da2e682b20b0827f3caa9b617e3b9cdd5cd41441fe12eb56e78928db",
+    "Kit/Status.lua": "3be676a42bbc7066fb0b2c87811e46a17987557fe399365e4d3fd0594a60984a",
+    "Kit/Templates.xml": "c2a1a20d89e087f506fa955cd1f4bb8e97782e2ae330f7e3835589bc2dfc6f87",
+    "Kit/UI.lua": "4baad3fcd00bcca8a79ea252583a99ea38d5aca1385a0735990d71f70e109966",
+    "Kit/Window.lua": "8a4bc5c2e66e259db823695bc2c33af1dc80a67998ae7c310c92707d32bfac8e",
+    "stylua.toml": "b0e865736d96e8bfa1761332f4f197425fced1ce0df49ec65ee4593a23337133",
+    "tests/kitharness/__init__.py": "d7a787d7a96d0b322bcffc5d251c6f2b8e181a0edbf1a985a5ffb315665f8742",
+    "tests/kitharness/check.py": "c95d11a8dd762d5e13adc6e33b616e6151e3c8b58bdd598ea386aace4ef67598",
+    "tests/kitharness/secret.lua": "35d8bf4f5b4989d4ea34597bfd48ccf50cb7ed00a3f9f90c654f9a514eda70f1",
+    "tests/kitharness/wowstub.lua": "863f9e9a51a3abbfb8fd63148d7395cb3e0af208464f8022ea0a54e4e38c5d90"
+  }
+}

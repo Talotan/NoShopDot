@@ -4,8 +4,26 @@
 ## Author: Talotan
 ## Version: 1.0.0
 ## Category: Interface Enhancements
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\Icons\INV_Misc_Eye_01
+## AddonCompartmentFunc: NoDotsCustom_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: NoDotsCustom_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: NoDotsCustom_OnAddonCompartmentLeave
 ## SavedVariables: NoDotsCustomDB
-## AddonCompartmentFunc: NoDotsCustom_OnCompartmentClick
+
+Kit\Templates.xml
+Kit\Kit.lua
+Kit\Safe.lua
+Kit\Log.lua
+Kit\Secret.lua
+Kit\Events.lua
+Kit\Driver.lua
+Kit\DB.lua
+Kit\Slash.lua
+Kit\Window.lua
+Kit\Status.lua
+Kit\UI.lua
+Kit\Minimap.lua
 
 Core.lua
 Options.lua
