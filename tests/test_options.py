@@ -198,3 +198,19 @@ def test_the_resting_art_is_copied_while_a_button_shows_pushed_or_disabled(addon
     log = "\n".join(addon.list(addon.ns.kit.LogLines()))
     assert "ICON button=MainMenuMicroButton source=normal" in log
     assert "ICON button=GuildMicroButton source=normal" in log
+
+
+def test_a_pushed_buttons_hover_glow_is_its_resting_one(addon):
+    """Pushed, the Game menu's highlight is its pressed -Down art; the page uses the resting -Mouseover glow."""
+    addon.login()
+    addon.run(
+        'STUB.atlases["UI-HUD-MicroMenu-GameMenu-Down"] = { width = 32, height = 40, file = 0 } '
+        'MainMenuMicroButton:SetHighlightAtlas("UI-HUD-MicroMenu-GameMenu-Down")'
+    )
+    show_page(addon)
+    art = cell(addon, "Game menu").art
+    glow = art.GetHighlightTexture(art)
+    assert glow.GetAtlas(glow) == "UI-HUD-MicroMenu-GameMenu-Mouseover"
+    quest = cell(addon, "Quest log").art  # textureName names the resting glow directly
+    glow = quest.GetHighlightTexture(quest)
+    assert glow.GetAtlas(glow) == "UI-HUD-MicroMenu-Questlog-Mouseover"

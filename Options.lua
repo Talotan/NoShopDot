@@ -182,15 +182,32 @@ local function tintPerf(t)
     end
 end
 
+-- The button's resting mouseover glow. While it shows pushed (the Game menu, whenever Settings is open) Blizzard swaps
+-- its highlight for the pressed "-Down" art, which sits a pixel off (MainMenuBarMicroButtons.lua, OnMouseDown /
+-- UpdateMicroButton): so textureName + "-Mouseover" first, then the live highlight with -Down swapped back.
+local function restingGlow(button)
+    local name = str(button.textureName)
+    local resting = name and (PREFIX .. name .. "-Mouseover")
+    if resting and atlasSize(resting) then
+        return resting
+    end
+    local _, highlight = call(button, "GetHighlightTexture")
+    local _, glow = call(highlight, "GetAtlas")
+    glow = str(glow)
+    local swapped = glow and (glow:gsub("%-Down$", "-Mouseover"))
+    if swapped and swapped ~= glow and atlasSize(swapped) then
+        return swapped
+    end
+    return glow
+end
+
 -- art.icon is the button's own icon, or the fallback when nothing could be read. The debug log says which source
 -- each icon came from (ICON button=<frame name> source=normal|textureName|highlight|mouseover|portrait|fallback).
 local function buildArt(art, name, button)
     art.background = layer(art, button.Background, "BACKGROUND", 0)
     layer(art, button.Shadow, "BORDER", 0)
     art.portrait = portrait(art, button)
-    local _, highlight = call(button, "GetHighlightTexture") -- the real button's mouseover glow
-    local _, glow = call(highlight, "GetAtlas")
-    glow = str(glow)
+    local glow = restingGlow(button)
     local _, normal = call(button, "GetNormalTexture")
     local source = "normal"
     art.icon = layer(art, normal, "ARTWORK", 1, BUTTON_W, BUTTON_H)
