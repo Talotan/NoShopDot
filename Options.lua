@@ -4,10 +4,11 @@
 -- panel shows it (the buttons and the NoDots check are known by then). A failed build records one error and leaves
 -- the page without a strip.
 --
--- The icons are the micro buttons' own art, read (never written) from each button: its Background, the Character
--- button's Shadow and portrait, and its normal texture, by atlas or by file and tex coords, with their vertex colour
--- (the guild button is tinted to the tabard). The strip behind them copies MicroMenu's own art the same way. Buttons
--- the client hides are left out, and the order is MicroMenu's layout order. Anything unreadable falls back.
+-- The icons are the micro buttons' own resting art, read (never written) from each button, shown or not: its
+-- Background, the Character button's Shadow and portrait, and its normal texture, by atlas or by file and tex coords,
+-- with their vertex colour (the guild button is tinted to the tabard). The strip behind them copies MicroMenu's own
+-- art the same way. Buttons the client hides are left out, and the order is MicroMenu's layout order. Anything
+-- unreadable falls back.
 local ADDON, ns = ...
 local kit = ns.kit
 
@@ -78,8 +79,11 @@ local function copyTexture(dst, src, w, h)
     return true
 end
 
+-- Copies src whether or not it is shown right now: the strip is built while the Settings panel is open, when
+-- Blizzard shows the Game menu button pushed (its Background and normal texture hidden, MainMenuBarMicroButtons.lua)
+-- and other buttons may be disabled. We want each button's resting look (probe, 2026-12-05).
 local function layer(art, src, drawLayer, sub, w, h)
-    if not shown(src) then
+    if type(src) ~= "table" then
         return nil
     end
     local t = art:CreateTexture(nil, drawLayer, nil, sub)
@@ -93,7 +97,7 @@ end
 
 -- The Character button's portrait: the player's own, cropped and masked as Blizzard's button does it.
 local function portrait(art, button)
-    if not (shown(button.Portrait) and type(SetPortraitTexture) == "function") then
+    if not (type(button.Portrait) == "table" and type(SetPortraitTexture) == "function") then
         return nil
     end
     local t = art:CreateTexture(nil, "ARTWORK")
@@ -156,7 +160,7 @@ end
 -- tint; the tint is re-read each time the page shows (tintPerf).
 local function performanceBar(art, button)
     local bar = button.MainMenuBarPerformanceBar
-    if not shown(bar) then
+    if type(bar) ~= "table" then
         return nil
     end
     local t = art:CreateTexture(nil, "OVERLAY")
@@ -181,7 +185,7 @@ end
 -- art.icon is the button's own icon, or the fallback when nothing could be read. The debug log says which source
 -- each icon came from (ICON button=<frame name> source=normal|textureName|highlight|mouseover|portrait|fallback).
 local function buildArt(art, name, button)
-    layer(art, button.Background, "BACKGROUND", 0)
+    art.background = layer(art, button.Background, "BACKGROUND", 0)
     layer(art, button.Shadow, "BORDER", 0)
     art.portrait = portrait(art, button)
     local _, highlight = call(button, "GetHighlightTexture") -- the real button's mouseover glow

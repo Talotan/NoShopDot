@@ -180,3 +180,21 @@ def test_the_game_menu_keeps_its_performance_bar_and_its_latency_tint(addon):
     show_page(addon)
     assert tuple(round(v, 2) for v in perf.GetVertexColor(perf)[:3]) == (0, 1, 0)
     assert cell(addon, "Shop").art.perf is None
+
+
+def test_the_resting_art_is_copied_while_a_button_shows_pushed_or_disabled(addon):
+    """The strip is built while Settings is open: Blizzard shows the Game menu button pushed (Background and normal
+    texture hidden) and may disable others. The page still copies each button's resting art."""
+    addon.login()
+    addon.run(
+        "MainMenuMicroButton.Background:Hide() MainMenuMicroButton:GetNormalTexture():Hide() "
+        "GuildMicroButton:GetNormalTexture():Hide()"
+    )
+    addon.ns.kit.SetDebug(True)
+    show_page(addon)
+    game = cell(addon, "Game menu").art
+    assert game.background.GetAtlas(game.background) == "UI-HUD-MicroMenu-ButtonBG-Up"
+    assert game.icon.GetAtlas(game.icon) == "UI-HUD-MicroMenu-GameMenu-Up"
+    log = "\n".join(addon.list(addon.ns.kit.LogLines()))
+    assert "ICON button=MainMenuMicroButton source=normal" in log
+    assert "ICON button=GuildMicroButton source=normal" in log
