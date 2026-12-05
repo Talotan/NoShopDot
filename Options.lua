@@ -351,6 +351,21 @@ local function build()
     caption = page:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     caption:SetPoint("TOPLEFT", note, "BOTTOMLEFT", 0, -16)
 
+    -- Below the strip (built later, 10 px under the caption, BOX_H + GAP + BUTTON_H tall, frame art 8 px past it).
+    local minimap = UI.Checkbox(page, {
+        label = "Show minimap button",
+        tooltip = "Shift + right-click the button also hides it.",
+        rowWidth = WIDTH - 2 * PAD,
+        get = kit.MinimapShown,
+        set = kit.SetMinimapShown,
+    })
+    minimap:SetPoint("TOPLEFT", caption, "BOTTOMLEFT", 0, -(10 + BOX_H + GAP + BUTTON_H + 24))
+    ns.minimapBox = minimap -- for the tests
+
+    page:HookScript("OnShow", function()
+        minimap:Refresh() -- shift + right-click or /nsd minimap may have changed it
+        minimap:SetEnabled(kit.minimapError == nil)
+    end)
     page:HookScript("OnShow", kit.Safe("options page", onShow))
     UI.RegisterSettings(page, kit.title)
 end

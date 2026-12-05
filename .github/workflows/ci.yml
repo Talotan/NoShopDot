@@ -1,4 +1,4 @@
-# forever-kit CI for NoShopDot (copied from the kit's configs/ci.yml.tmpl; NoShopDot is tier 1, so kit.py sync does not update it).
+# forever-kit CI for NoShopDot (vendored by kit.py sync; edit configs/ci.yml.tmpl in the kit, not this copy).
 # test: pytest (includes the kit's structural check), forever-lint, luacheck, StyLua.
 # release: on a v* tag, only after test passes; the BigWigs packager uploads to CurseForge, Wago and GitHub
 # (IDs from the .toc's X-Curse-Project-ID / X-Wago-ID).

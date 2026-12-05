@@ -139,7 +139,10 @@ kit.OnLoad(function()
     ns.db = kit.InitDB({
         name = "NoShopDotDB",
         schema = 1,
-        defaults = { hide = { StoreMicroButton = true } },
+        -- minimap is LibDBIcon's own table. The button starts hidden (the options tickbox or `/nsd minimap on`
+        -- shows it); a save from before the button existed gets the same default.
+        defaults = { hide = { StoreMicroButton = true }, minimap = { hide = true } },
+        keep = { "minimap" },
     })
     kit.InitSlash({
         commands = { "/nsd", "/noshopdot" },
@@ -149,7 +152,6 @@ kit.OnLoad(function()
     })
     kit.InitMinimap({
         icon = ICON,
-        button = false,
         state = stateLine,
     })
     kit.AddStatus(function()

@@ -1,6 +1,6 @@
 {
   "kit": "0.2.0",
-  "tier": 1,
+  "tier": 2,
   "modules": [
     "Kit",
     "Safe",
@@ -15,7 +15,9 @@
     "UI",
     "Minimap"
   ],
+  "wago": false,
   "files": {
+    ".github/workflows/ci.yml": "6fb629cbafc1a868c97bd63e4fecef5ae3081a63311c762daad2f1e3727aaa01",
     ".luacheck/forever.lua": "2f2c02fc3ec6d40f8d5166dfaba5044ea6c70b092784a925ed61ba6b7086e36e",
     ".styluaignore": "9849111106fee4cb861a5b86560e486cf4b0a690d97336d97e3066fd27885246",
     "Kit/DB.lua": "f706fd3e31d83de619dc321a68018e91845778be3e47e8cbd8ab017f17476e8b",
@@ -31,6 +33,11 @@
     "Kit/Templates.xml": "04e102e499d68fe69d78df840a45c21bc2dbcd54b5f4f96510157e51662bb5d1",
     "Kit/UI.lua": "1f1656244aef07b36bf2eaaab9c6215463573258ca948e724fed4391665ffeb2",
     "Kit/Window.lua": "8a4bc5c2e66e259db823695bc2c33af1dc80a67998ae7c310c92707d32bfac8e",
+    "Libs/CallbackHandler-1.0/CallbackHandler-1.0.lua": "84a15af505e728ac5e5eb6a8eaba8989d1131d5f8ba14d11abcfe4ce086de3c1",
+    "Libs/LibDBIcon-1.0/LibDBIcon-1.0.lua": "cafa823dfb9f216eb476af4bcd2fad4c25c718f39b7565fa1c924dbebac41f91",
+    "Libs/LibDataBroker-1.1/LibDataBroker-1.1.lua": "f3d4758f2060215492c9764b1d7dc2a336826d4cd253cd54ff9ff7c6d78f04e2",
+    "Libs/LibStub/LibStub.lua": "f93f7dfbd280c0f8e0328bb194faa6db541c3c50b3d4d37eb064c816f0ec5576",
+    "Libs/README.md": "fe02c1b4e768fa0e69b3e0457b67b3a8c20ae0cbd1eb73302ad43a8ef43bd570",
     "stylua.toml": "b0e865736d96e8bfa1761332f4f197425fced1ce0df49ec65ee4593a23337133",
     "tests/kitharness/__init__.py": "947e634f78f31a48ff8398818500447e85692ac0020a0f52faf9bd8d26776240",
     "tests/kitharness/check.py": "5bf9c5de4da2f4b8682b2b2c55a8667ab4ec42b1826fe222b5ecb70c247e6f52",
