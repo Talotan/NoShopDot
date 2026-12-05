@@ -18,7 +18,7 @@ local function build()
     local UI = kit.UI
     local buttons = ns.Buttons()
     local w = kit.NewWindow({
-        name = "NoDotsCustomOptions",
+        name = "NoShopDotOptions",
         title = kit.title,
         width = W,
         height = ROWS_Y + math.max(#buttons, 1) * PITCH + 12,

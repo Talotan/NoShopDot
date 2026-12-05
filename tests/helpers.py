@@ -1,7 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Shared helpers for NoDots-Custom's tests."""
+"""Shared helpers for NoShopDot's tests."""
 
-DOTS = ["CharacterMicroButton", "GuildMicroButton", "EJMicroButton", "MainMenuMicroButton", "ProbeExtraMicroButton"]
+DOTS = [
+    "CharacterMicroButton",
+    "GuildMicroButton",
+    "EJMicroButton",
+    "StoreMicroButton",
+    "MainMenuMicroButton",
+    "ProbeExtraMicroButton",
+]
 
 # Counts SetAlpha calls per overlay in WRITES[name], so a test can prove a dot was never written.
 SPY = """
@@ -32,7 +39,7 @@ def writes(addon, name):
 def rows(addon):
     """The options window's tickbox rows as {label: row}."""
     out = {}
-    for child in addon.list(addon.run("return { NoDotsCustomOptions:GetChildren() }")):
+    for child in addon.list(addon.run("return { NoShopDotOptions:GetChildren() }")):
         if child.box is not None:
             out[child.label.GetText(child.label)] = child
     return out

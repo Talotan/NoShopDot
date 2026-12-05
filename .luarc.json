@@ -11,12 +11,12 @@
         ".release"
     ],
     "diagnostics.globals": [
-        "NoDotsCustomDB",
-        "NoDotsCustomStatusFrame",
-        "NoDotsCustom_OnAddonCompartmentClick",
-        "NoDotsCustom_OnAddonCompartmentEnter",
-        "NoDotsCustom_OnAddonCompartmentLeave",
-        "SLASH_NODOTSCUSTOM1",
-        "SLASH_NODOTSCUSTOM2"
+        "NoShopDotDB",
+        "NoShopDotStatusFrame",
+        "NoShopDot_OnAddonCompartmentClick",
+        "NoShopDot_OnAddonCompartmentEnter",
+        "NoShopDot_OnAddonCompartmentLeave",
+        "SLASH_NOSHOPDOT1",
+        "SLASH_NOSHOPDOT2"
     ]
 }

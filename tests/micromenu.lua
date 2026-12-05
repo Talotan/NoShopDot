@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- Test layer: Forever's micro menu. Each button carries a NotificationOverlay frame (the blue dot), except the
--- Store button here, which tests a button without one. ProbeExtraMicroButton is only reachable as a MicroMenu child.
+-- Help button here, which tests a button without one. ProbeExtraMicroButton is only reachable as a MicroMenu child.
 local menu = CreateFrame("Frame", "MicroMenu", UIParent)
 local function button(name, overlay)
     local b = CreateFrame("Button", name, menu)
@@ -9,8 +9,9 @@ local function button(name, overlay)
     end
     return b
 end
-for _, name in ipairs({ "CharacterMicroButton", "GuildMicroButton", "EJMicroButton", "MainMenuMicroButton" }) do
+for _, name in ipairs({ "CharacterMicroButton", "GuildMicroButton", "EJMicroButton", "StoreMicroButton" }) do
     button(name, true)
 end
-button("StoreMicroButton", false)
+button("MainMenuMicroButton", true)
+button("HelpMicroButton", false)
 button("ProbeExtraMicroButton", true)

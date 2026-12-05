@@ -1,23 +1,24 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""SavedVariables: the 1.0.0 save (hide[name] = false meant "show this dot") upgrades to schema 2."""
+"""SavedVariables: a fresh save hides only the Shop's dot; the player's choices and bad values on load."""
 
 from helpers import alpha
 from kitharness import standard
 
-# What 1.0.0 wrote after the player unticked Guild and the Adventure guide (no schema key then).
-SAVE_1_0_0 = {"hide": {"GuildMicroButton": False, "EJMicroButton": False}}
-
-
-def test_upgrade_from_1_0_0(addon):
-    db = standard.sv_upgrade(addon, SAVE_1_0_0)
-    assert db["schema"] == 2
-    assert db["shown"] == {"GuildMicroButton": True, "EJMicroButton": True}
-    assert "hide" not in db
-    assert alpha(addon, "GuildMicroButton") == 1 and alpha(addon, "EJMicroButton") == 1
-    assert alpha(addon, "CharacterMicroButton") == 0
-    assert addon.errors == []
-
 
 def test_fresh_save(addon):
     db = standard.sv_upgrade(addon, {})
-    assert db["schema"] == 2 and db["shown"] == {}
+    assert db["schema"] == 1 and db["hide"] == {"StoreMicroButton": True}
+
+
+def test_an_unticked_shop_stays_unticked(addon):
+    db = standard.sv_upgrade(addon, {"schema": 1, "hide": {"StoreMicroButton": False, "EJMicroButton": True}})
+    assert db["hide"] == {"StoreMicroButton": False, "EJMicroButton": True}
+    assert alpha(addon, "StoreMicroButton") == 1 and alpha(addon, "EJMicroButton") == 0
+    assert addon.errors == []
+
+
+def test_a_broken_hide_table_falls_back_to_the_default(addon):
+    db = standard.sv_upgrade(addon, {"schema": 1, "hide": "oops"})
+    assert db["hide"] == {"StoreMicroButton": True}
+    assert alpha(addon, "StoreMicroButton") == 0
+    assert addon.errors == []

@@ -1,0 +1,29 @@
+## Interface: 16001
+## Title: NoShopDot
+## Notes: Hides the blue notification dot on the Shop button (other buttons optional). /nsd for options.
+## Author: Talotan
+## Version: 2.0.0
+## Category: Interface Enhancements
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\Icons\INV_Misc_Eye_01
+## AddonCompartmentFunc: NoShopDot_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: NoShopDot_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: NoShopDot_OnAddonCompartmentLeave
+## SavedVariables: NoShopDotDB
+
+Kit\Templates.xml
+Kit\Kit.lua
+Kit\Safe.lua
+Kit\Log.lua
+Kit\Secret.lua
+Kit\Events.lua
+Kit\Driver.lua
+Kit\DB.lua
+Kit\Slash.lua
+Kit\Window.lua
+Kit\Status.lua
+Kit\UI.lua
+Kit\Minimap.lua
+
+Core.lua
+Options.lua

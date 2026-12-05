@@ -1,4 +1,4 @@
--- luacheck config for NoDots-Custom. Generated once by `kit.py new`/`sync`; edit freely above the marker.
+-- luacheck config for NoShopDot. Generated once by `kit.py new`/`sync`; edit freely above the marker.
 -- Forever's API (forever-lint --export-luacheck) plus common FrameXML names are vendored in .luacheck/forever.lua
 -- by `kit.py sync`; this file adds the addon's own globals and one-off read globals.
 local function vendored(path)
@@ -19,14 +19,14 @@ exclude_files = { "Libs/", "Kit/", "tests/", "tools/", ".venv/", ".luacheck/" }
 
 -- The addon's own globals: SavedVariables, slash commands, compartment callbacks, named frames.
 globals = {
-    "NoDotsCustomDB",
-    "SLASH_NODOTSCUSTOM1",
-    "SLASH_NODOTSCUSTOM2",
-    "SlashCmdList.NODOTSCUSTOM",
-    "NoDotsCustomStatusFrame",
-    "NoDotsCustom_OnAddonCompartmentClick",
-    "NoDotsCustom_OnAddonCompartmentEnter",
-    "NoDotsCustom_OnAddonCompartmentLeave",
+    "NoShopDotDB",
+    "SLASH_NOSHOPDOT1",
+    "SLASH_NOSHOPDOT2",
+    "SlashCmdList.NOSHOPDOT",
+    "NoShopDotStatusFrame",
+    "NoShopDot_OnAddonCompartmentClick",
+    "NoShopDot_OnAddonCompartmentEnter",
+    "NoShopDot_OnAddonCompartmentLeave",
 }
 
 read_globals = vendored(".luacheck/forever.lua")

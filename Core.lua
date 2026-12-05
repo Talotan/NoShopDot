@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- NoDots-Custom: pick which micro menu buttons lose their blue notification dot (forever-kit tier 1).
+-- NoShopDot: hides the blue notification dot on the Shop micro button; any other button's dot can be hidden too
+-- from the options (forever-kit tier 1).
 --
 -- Why touching a Blizzard frame is safe here (the hiding-addon exception, forever-addon skill restrictions.md):
 -- each micro button's dot is its NotificationOverlay frame (Blizzard_MicroMenu). It isn't protected, and Blizzard
@@ -78,13 +79,15 @@ function ns.Buttons()
     return list
 end
 
--- Every dot is hidden unless the player unticked it (db.shown[name] = true), so new buttons start hidden too.
+-- db.hide[name] = true hides that button's dot. Only the Shop's starts hidden (defaults below); every other button,
+-- including any a later patch adds, keeps its dot until the player ticks it. Unticking saves false, so the default
+-- never comes back on its own.
 function ns.IsHidden(name)
-    return not (ns.db and ns.db.shown[name] == true)
+    return ns.db ~= nil and ns.db.hide[name] == true
 end
 
 function ns.SetHidden(name, hide)
-    ns.db.shown[name] = (not hide) or nil
+    ns.db.hide[name] = hide and true or false
     ns.Apply()
 end
 
@@ -129,29 +132,13 @@ end
 
 kit.OnLoad(function()
     ns.db = kit.InitDB({
-        name = "NoDotsCustomDB",
-        schema = 2,
-        defaults = { shown = {} },
+        name = "NoShopDotDB",
+        schema = 1,
+        defaults = { hide = { StoreMicroButton = true } },
         keep = { "optionsPos" },
-        migrations = {
-            -- 1.0.0 saved hide[name] = false for a dot the player wanted shown (absent meant hidden).
-            [2] = function(db)
-                if type(db.shown) ~= "table" then
-                    db.shown = {}
-                end
-                if type(db.hide) == "table" then
-                    for name, value in pairs(db.hide) do
-                        if value == false and type(name) == "string" then
-                            db.shown[name] = true
-                        end
-                    end
-                end
-                db.hide = nil
-            end,
-        },
     })
     kit.InitSlash({
-        commands = { "/ndc", "/nodotscustom" },
+        commands = { "/nsd", "/noshopdot" },
         open = function()
             ns.ToggleOptions()
         end,
