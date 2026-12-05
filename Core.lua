@@ -38,7 +38,7 @@ local NOT_ON_FOREVER = {
     EJMicroButton = true,
 }
 
-local ICON = "Interface\\AddOns\\NoShopDot\\media\\icon-list"
+local ICON = "Interface\\AddOns\\NoShopDot\\media\\icon" -- the minimap button's bare art: LibDBIcon's ring frames it
 
 local function overlayOf(button)
     local overlay = type(button) == "table" and button.NotificationOverlay

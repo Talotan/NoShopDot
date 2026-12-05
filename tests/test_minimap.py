@@ -26,6 +26,7 @@ def test_the_button_is_registered_but_hidden_on_a_fresh_install(addon):
     addon.login()
     assert ev(addon, f"{BUTTON}.object.type") == "launcher"
     assert ev(addon, f"{BUTTON}.db == ns.db.minimap")
+    assert ev(addon, f"{BUTTON}.object.icon") == r"Interface\AddOns\NoShopDot\media\icon"
     assert ev(addon, "ns.db.minimap.hide") is True
     assert not button_shown(addon)
 
