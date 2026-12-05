@@ -5,6 +5,7 @@
 ## Version: 2.0.0
 ## Category: Interface Enhancements
 ## X-License: GPL-3.0-or-later
+## X-Curse-Project-ID: 1852838
 ## IconTexture: Interface\AddOns\NoShopDot\media\icon-list
 ## AddonCompartmentFunc: NoShopDot_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: NoShopDot_OnAddonCompartmentEnter
