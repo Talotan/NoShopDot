@@ -1,0 +1,21 @@
+package-as: NoShopDot
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - tests
+  - docs
+  - pyproject.toml
+  - uv.lock
+  - stylua.toml
+  - kit.json
+  - .github
+  - .luacheck
+  - .luacheckrc
+  - .luarc.json
+  - .styluaignore
+  - .gitleaks.toml
+  - .public
+  - .git-blame-ignore-revs
