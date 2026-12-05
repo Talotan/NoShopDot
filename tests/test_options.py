@@ -168,3 +168,15 @@ def test_the_debug_log_names_each_icons_source(addon):
         "ICON button=ProbeExtraMicroButton source=fallback",
     ]:
         assert line in log
+
+
+def test_the_game_menu_keeps_its_performance_bar_and_its_latency_tint(addon):
+    addon.login()
+    show_page(addon)
+    perf = cell(addon, "Game menu").art.perf
+    assert perf.GetTexture(perf) == r"Interface\MainMenuBar\UI-MainMenuBar-PerformanceBar"
+    assert tuple(round(v, 2) for v in perf.GetVertexColor(perf)[:3]) == (1, 0, 0)
+    addon.run("MainMenuMicroButton.MainMenuBarPerformanceBar:SetVertexColor(0, 1, 0)")  # latency improved
+    show_page(addon)
+    assert tuple(round(v, 2) for v in perf.GetVertexColor(perf)[:3]) == (0, 1, 0)
+    assert cell(addon, "Shop").art.perf is None

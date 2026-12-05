@@ -151,6 +151,33 @@ local function atlasIcon(art, atlas, tint)
     return t
 end
 
+-- The Game menu button's MainMenuBarPerformanceBar (its frame and the latency bar on Forever's button): an OVERLAY
+-- file texture, 19x39 at BOTTOM y=-2 in Blizzard's XML, tinted green/yellow/red by latency. Copied with its size and
+-- tint; the tint is re-read each time the page shows (tintPerf).
+local function performanceBar(art, button)
+    local bar = button.MainMenuBarPerformanceBar
+    if not shown(bar) then
+        return nil
+    end
+    local t = art:CreateTexture(nil, "OVERLAY")
+    local _, w, h = call(bar, "GetSize")
+    if not copyTexture(t, bar, kit.Num(w, 19), kit.Num(h, 39)) then
+        t:Hide()
+        return nil
+    end
+    t:SetPoint("BOTTOM", art, "BOTTOM", 0, -2)
+    t.source = bar
+    kit.Log("PERF copied=1")
+    return t
+end
+
+local function tintPerf(t)
+    local ok, r, g, b = call(t.source, "GetVertexColor")
+    if ok and kit.Num(r, nil) and kit.Num(g, nil) and kit.Num(b, nil) then
+        t:SetVertexColor(r, g, b)
+    end
+end
+
 -- art.icon is the button's own icon, or the fallback when nothing could be read. The debug log says which source
 -- each icon came from (ICON button=<frame name> source=normal|textureName|highlight|mouseover|portrait|fallback).
 local function buildArt(art, name, button)
@@ -179,6 +206,7 @@ local function buildArt(art, name, button)
         art.icon = t
     end
     kit.Log("ICON button=%s source=%s", name, source)
+    art.perf = performanceBar(art, button)
     if glow then
         pcall(art.SetHighlightAtlas, art, glow, "BLEND")
     end
@@ -280,6 +308,9 @@ local function onShow()
         if cell.art.portrait then
             pcall(SetPortraitTexture, cell.art.portrait, "player")
         end
+        if cell.art.perf then
+            tintPerf(cell.art.perf)
+        end
     end
 end
 
@@ -293,11 +324,7 @@ local function build()
     pcall(title.SetFontObject, title, "GameFontHighlightHuge")
     title:SetPoint("TOPLEFT", page, "TOPLEFT", PAD, -PAD)
 
-    local note = UI.Note(
-        page,
-        "Untick a button to hide its blue notification dot. Only the Shop's is hidden by default.",
-        WIDTH - 2 * PAD
-    )
+    local note = UI.Note(page, "Untick a button to hide its blue notification dot.", WIDTH - 2 * PAD)
     note:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
 
     caption = page:CreateFontString(nil, "ARTWORK", "GameFontNormal")
