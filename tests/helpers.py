@@ -4,6 +4,7 @@
 DOTS = [
     "CharacterMicroButton",
     "GuildMicroButton",
+    "HousingMicroButton",
     "EJMicroButton",
     "StoreMicroButton",
     "MainMenuMicroButton",
@@ -37,9 +38,6 @@ def writes(addon, name):
 
 
 def rows(addon):
-    """The options window's tickbox rows as {label: row}."""
-    out = {}
-    for child in addon.list(addon.run("return ns.page and { ns.page:GetChildren() } or {}")):
-        if child.box is not None:
-            out[child.label.GetText(child.label)] = child
-    return out
+    """The options page's tickboxes as {label: row}, in strip order (empty until the page first shows)."""
+    cells = addon.ns.cells
+    return {} if cells is None else {c.label: c.row for c in addon.list(cells)}
