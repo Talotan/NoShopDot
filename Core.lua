@@ -135,20 +135,16 @@ kit.OnLoad(function()
         name = "NoShopDotDB",
         schema = 1,
         defaults = { hide = { StoreMicroButton = true } },
-        keep = { "optionsPos" },
     })
     kit.InitSlash({
         commands = { "/nsd", "/noshopdot" },
         open = function()
-            ns.ToggleOptions()
+            kit.UI.ToggleSettings()
         end,
     })
     kit.InitMinimap({
         icon = ICON,
         button = false,
-        left = function()
-            ns.ToggleOptions()
-        end,
         state = stateLine,
     })
     kit.AddStatus(function()

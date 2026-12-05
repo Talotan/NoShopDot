@@ -39,7 +39,7 @@ def writes(addon, name):
 def rows(addon):
     """The options window's tickbox rows as {label: row}."""
     out = {}
-    for child in addon.list(addon.run("return { NoShopDotOptions:GetChildren() }")):
+    for child in addon.list(addon.run("return ns.page and { ns.page:GetChildren() } or {}")):
         if child.box is not None:
             out[child.label.GetText(child.label)] = child
     return out
