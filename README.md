@@ -3,7 +3,7 @@
 A World of Warcraft addon for the Forever client that hides the blue notification dot on the micro menu's Shop button.
 Any other button's dot can be hidden too.
 
-![The NoShopDot options page: a copy of the micro menu with a tickbox above each button](docs/images/options.png)
+![The NoShopDot options: a copy of the micro menu with a tickbox above each button, the Shop's unticked](docs/images/hero.png)
 
 ## Use
 

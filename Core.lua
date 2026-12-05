@@ -38,7 +38,7 @@ local NOT_ON_FOREVER = {
     EJMicroButton = true,
 }
 
-local ICON = "Interface\\Icons\\INV_Misc_Eye_01"
+local ICON = "Interface\\AddOns\\NoShopDot\\media\\icon-list"
 
 local function overlayOf(button)
     local overlay = type(button) == "table" and button.NotificationOverlay
