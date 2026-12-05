@@ -5,7 +5,7 @@ commands and the addon compartment."""
 from helpers import alpha, rows
 
 PAGE = "ns.page"
-STRIP = ["Character", "Guild", "Adventure guide", "Shop", "Game menu", "ProbeExtra"]
+STRIP = ["Character", "Quest log", "Guild", "Group finder", "Collections", "Shop", "Game menu", "ProbeExtra"]
 
 
 def show_page(addon):
@@ -52,7 +52,7 @@ def test_the_strip_follows_the_micro_menu_with_every_dot_but_the_shop_ticked(add
     addon.login()
     assert rows(addon) == {}
     show_page(addon)
-    assert list(rows(addon)) == STRIP  # layout order; the hidden Housing button and the dotless Help are left out
+    assert list(rows(addon)) == STRIP  # layout order; hidden PVP, dotless Help and EJ (not on Forever) are left out
     assert {label for label, row in rows(addon).items() if row.box.GetChecked(row.box)} == set(STRIP) - {"Shop"}
     show_page(addon)
     assert len(rows(addon)) == len(STRIP)  # built once
@@ -70,6 +70,13 @@ def test_the_icons_are_the_buttons_own_art(addon):
     assert (round(r, 2), round(g, 2), round(b, 2)) == (0.2, 0.4, 0.9)
     character = cell(addon, "Character").art
     assert character.portrait.GetTexture(character.portrait) == "portrait:player"
+    for label, atlas in [
+        ("Quest log", "UI-HUD-MicroMenu-Questlog-Up"),  # no normal texture: textureName
+        ("Collections", "UI-HUD-MicroMenu-Collections-Up"),  # the mouseover atlas with -Up
+        ("Group finder", "UI-HUD-MicroMenu-Groupfinder-Mouseover"),  # only the mouseover atlas exists
+    ]:
+        icon = cell(addon, label).art.icon
+        assert icon.GetAtlas(icon) == atlas, label
     probe = cell(addon, "ProbeExtra").art.icon
     assert probe.GetTexture(probe) == "Interface\\Icons\\INV_Misc_QuestionMark"
     glow = cell(addon, "Shop").art.GetHighlightTexture(cell(addon, "Shop").art)
@@ -99,11 +106,11 @@ def test_unticking_hides_a_dot_and_ticking_shows_it_again(addon):
 def test_clicking_an_icon_toggles_its_tickbox(addon):
     addon.login()
     show_page(addon)
-    art = cell(addon, "Adventure guide").art
+    art = cell(addon, "Quest log").art
     art.Click(art)
-    assert addon.ns.db.hide.EJMicroButton is True
-    assert alpha(addon, "EJMicroButton") == 0
-    assert rows(addon)["Adventure guide"].box.GetChecked(rows(addon)["Adventure guide"].box) is False
+    assert addon.ns.db.hide.QuestLogMicroButton is True
+    assert alpha(addon, "QuestLogMicroButton") == 0
+    assert rows(addon)["Quest log"].box.GetChecked(rows(addon)["Quest log"].box) is False
 
 
 def test_with_nodots_on_the_strip_is_shown_but_disabled(addon):
@@ -133,7 +140,7 @@ def test_status_reports_the_dots(addon):
     addon.login()
     addon.slash("status")
     lines = "\n".join(addon.list(addon.ns.kit.StatusLines()))
-    assert "Dots: 1 of 7 dots hidden" in lines
+    assert "Dots: 1 of 9 dots hidden" in lines
     assert addon.errors == []
 
 
@@ -145,3 +152,19 @@ def test_a_failed_build_records_one_error_and_leaves_no_strip(addon):
     show_page(addon)
     assert addon.ns.kit.errorCount == 1
     assert rows(addon) == {}
+
+
+def test_the_debug_log_names_each_icons_source(addon):
+    addon.login()
+    addon.ns.kit.SetDebug(True)
+    show_page(addon)
+    log = "\n".join(addon.list(addon.ns.kit.LogLines()))
+    for line in [
+        "ICON button=CharacterMicroButton source=portrait",
+        "ICON button=QuestLogMicroButton source=textureName",
+        "ICON button=GuildMicroButton source=normal",
+        "ICON button=LFDMicroButton source=mouseover",
+        "ICON button=CollectionsMicroButton source=highlight",
+        "ICON button=ProbeExtraMicroButton source=fallback",
+    ]:
+        assert line in log

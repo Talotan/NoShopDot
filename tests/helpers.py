@@ -3,9 +3,11 @@
 
 DOTS = [
     "CharacterMicroButton",
+    "QuestLogMicroButton",
     "GuildMicroButton",
-    "HousingMicroButton",
-    "EJMicroButton",
+    "LFDMicroButton",
+    "PVPMicroButton",
+    "CollectionsMicroButton",
     "StoreMicroButton",
     "MainMenuMicroButton",
     "ProbeExtraMicroButton",

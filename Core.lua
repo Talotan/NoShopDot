@@ -16,21 +16,26 @@ local kit = ns.kit
 ns.BUTTONS = {
     { "CharacterMicroButton", "Character" },
     { "ProfessionMicroButton", "Professions" },
-    { "PlayerSpellsMicroButton", "Talents and spellbook" },
     { "SpellbookMicroButton", "Spellbook" },
     { "TalentMicroButton", "Talents" },
-    { "AchievementMicroButton", "Achievements" },
     { "QuestLogMicroButton", "Quest log" },
-    { "HousingMicroButton", "Housing" },
     { "GuildMicroButton", "Guild" },
     { "LFDMicroButton", "Group finder" },
     { "PVPMicroButton", "Player vs. player" },
     { "CollectionsMicroButton", "Collections" },
-    { "EJMicroButton", "Adventure guide" },
     { "LegacyMicroButton", "Legacy" },
     { "StoreMicroButton", "Shop" },
     { "MainMenuMicroButton", "Game menu" },
     { "HelpMicroButton", "Help" },
+}
+
+-- Buttons the Mainline client creates that Forever's micro menu never shows (checked in game 2026-12-05): left out
+-- everywhere, even if they turn up as MicroMenu children. NoShopDot targets Forever only.
+local NOT_ON_FOREVER = {
+    PlayerSpellsMicroButton = true,
+    AchievementMicroButton = true,
+    HousingMicroButton = true,
+    EJMicroButton = true,
 }
 
 local ICON = "Interface\\Icons\\INV_Misc_Eye_01"
@@ -69,7 +74,7 @@ function ns.Buttons()
         if ok then
             for _, child in ipairs(children) do
                 local name = nameOf(child)
-                if name and not seen[child] and overlayOf(child) then
+                if name and not NOT_ON_FOREVER[name] and not seen[child] and overlayOf(child) then
                     list[#list + 1] = { name, (name:gsub("MicroButton$", "")), child }
                     seen[child] = true
                 end

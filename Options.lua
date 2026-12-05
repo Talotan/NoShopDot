@@ -14,7 +14,8 @@ local kit = ns.kit
 local PAD, WIDTH = 16, 600
 local PITCH, BUTTON_W, BUTTON_H, BOX_W, BOX_H, GAP = 32, 32, 40, 30, 29, 12
 local FALLBACK_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
-local PORTRAIT_MASK = "UI-HUD-MicroMenu-Portrait-Mask"
+local PREFIX = "UI-HUD-MicroMenu-"
+local PORTRAIT_MASK = PREFIX .. "Portrait-Mask"
 
 local page, caption, built
 
@@ -115,23 +116,69 @@ local function portrait(art, button)
     return t
 end
 
--- art.icon is the button's own icon, or the fallback when nothing could be copied.
-local function buildArt(art, button)
+-- An icon atlas named after the button's art, for when its normal texture can't be read (in game on Forever most
+-- buttons gave none, while their mouseover atlas read fine): LoadMicroButtonTextures' textureName + "-Up", then the
+-- highlight atlas with -Mouseover swapped for -Up, then the highlight atlas itself. Only atlases the client has.
+local SOURCES = { "textureName", "highlight", "mouseover" }
+
+local function upAtlas(button, glow)
+    local name = str(button.textureName)
+    local candidates = {
+        name and (PREFIX .. name .. "-Up"),
+        glow and (glow:gsub("%-Mouseover$", "-Up")),
+        glow,
+    }
+    for i = 1, 3 do
+        if candidates[i] and atlasSize(candidates[i]) then
+            return candidates[i], SOURCES[i]
+        end
+    end
+end
+
+local function atlasIcon(art, atlas, tint)
+    local t = art:CreateTexture(nil, "ARTWORK", nil, 1)
+    t:SetPoint("CENTER")
+    local ok, set = call(t, "SetAtlas", atlas)
+    if not ok or set == false then
+        t:Hide()
+        return nil
+    end
+    t:SetSize(BUTTON_W, BUTTON_H)
+    local got, r, g, b = call(tint, "GetVertexColor")
+    if got and kit.Num(r, nil) and kit.Num(g, nil) and kit.Num(b, nil) then
+        t:SetVertexColor(r, g, b)
+    end
+    return t
+end
+
+-- art.icon is the button's own icon, or the fallback when nothing could be read. The debug log says which source
+-- each icon came from (ICON button=<frame name> source=normal|textureName|highlight|mouseover|portrait|fallback).
+local function buildArt(art, name, button)
     layer(art, button.Background, "BACKGROUND", 0)
     layer(art, button.Shadow, "BORDER", 0)
     art.portrait = portrait(art, button)
+    local _, highlight = call(button, "GetHighlightTexture") -- the real button's mouseover glow
+    local _, glow = call(highlight, "GetAtlas")
+    glow = str(glow)
     local _, normal = call(button, "GetNormalTexture")
+    local source = "normal"
     art.icon = layer(art, normal, "ARTWORK", 1, BUTTON_W, BUTTON_H)
     if not (art.icon or art.portrait) then
+        local atlas
+        atlas, source = upAtlas(button, glow)
+        art.icon = atlas and atlasIcon(art, atlas, normal)
+    end
+    if art.portrait and not art.icon then
+        source = "portrait"
+    elseif not art.icon then
+        source = "fallback"
         local t = art:CreateTexture(nil, "ARTWORK")
         t:SetTexture(FALLBACK_ICON)
         t:SetSize(BUTTON_W - 8, BUTTON_W - 8)
         t:SetPoint("CENTER")
         art.icon = t
     end
-    local _, highlight = call(button, "GetHighlightTexture") -- the real button's mouseover glow
-    local _, glow = call(highlight, "GetAtlas")
-    glow = str(glow)
+    kit.Log("ICON button=%s source=%s", name, source)
     if glow then
         pcall(art.SetHighlightAtlas, art, glow, "BLEND")
     end
@@ -210,7 +257,7 @@ local function buildStrip()
         local art = CreateFrame("Button", nil, strip) -- the icon toggles its tickbox too
         art:SetSize(BUTTON_W, BUTTON_H)
         art:SetPoint("BOTTOMLEFT", strip, "BOTTOMLEFT", x, 0)
-        buildArt(art, entry[3])
+        buildArt(art, name, entry[3])
         art:SetScript("OnClick", function()
             row.box:Click()
         end)

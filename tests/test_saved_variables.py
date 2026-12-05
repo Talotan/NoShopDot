@@ -11,9 +11,9 @@ def test_fresh_save(addon):
 
 
 def test_an_unticked_shop_stays_unticked(addon):
-    db = standard.sv_upgrade(addon, {"schema": 1, "hide": {"StoreMicroButton": False, "EJMicroButton": True}})
-    assert db["hide"] == {"StoreMicroButton": False, "EJMicroButton": True}
-    assert alpha(addon, "StoreMicroButton") == 1 and alpha(addon, "EJMicroButton") == 0
+    db = standard.sv_upgrade(addon, {"schema": 1, "hide": {"StoreMicroButton": False, "GuildMicroButton": True}})
+    assert db["hide"] == {"StoreMicroButton": False, "GuildMicroButton": True}
+    assert alpha(addon, "StoreMicroButton") == 1 and alpha(addon, "GuildMicroButton") == 0
     assert addon.errors == []
 
 
