@@ -11,8 +11,6 @@ Any other button's dot can be hidden too.
 - To hide other dots, open the options: Esc > Options > AddOns > NoShopDot, `/nsd` (or `/noshopdot`), or the addon
   compartment. Untick a button to hide its dot; tick it to bring the dot back. Hover a tickbox or icon to see which
   button it is.
-- Prefer a minimap button? It's off by default: tick **Show minimap button** in the options, or type
-  `/nsd minimap on`. Shift + right-click it to hide it again.
 - `/nsd status` shows a report you can copy into a bug report; `/nsd help` lists the commands.
 
 It only hides the dot. The buttons, and whatever the dot was pointing at, work as before, and nothing else on the

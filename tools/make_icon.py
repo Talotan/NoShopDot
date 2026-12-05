@@ -1,14 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """NoShopDot's icon: a red X over a glowing blue mark (the notification dot, or a dollar sign), in the addons' gold frame.
 
-The framed icon is the AddOns list and compartment icon (`media/icon-list.tga`, 64x64) and the CurseForge project
-icon (`docs/images/icon.png`, 512). The minimap button gets the same art without the frame (`media/icon.tga`, 64x64):
-LibDBIcon's round ring is its frame.
+Only the framed icon exists: NoShopDot has no minimap button. It is the AddOns list and compartment icon
+(`media/icon-list.tga`, 64x64) and the CurseForge project icon (`docs/images/icon.png`, 512).
 
     uv run --with pillow --with numpy python tools/make_icon.py samples <out dir>
         every variant at 512 px and a contact sheet at in-game sizes (nothing in media/ changes)
     uv run --with pillow --with numpy python tools/make_icon.py build <variant>
-        the picked variant: docs/images/icon.png (512), media/icon-list.tga and media/icon.tga (64x64)
+        the picked variant: docs/images/icon.png (512) and media/icon-list.tga (64x64)
 
 Deterministic: any texture comes from a fixed-seed generator, everything else from maths. No client art or fonts. The
 dollar sign is Marcellus's (Astigmatic, SIL Open Font License 1.1, free on Google Fonts, as in Dynamic Damage's
@@ -325,8 +324,7 @@ def main() -> None:
         (ROOT / "docs" / "images").mkdir(parents=True, exist_ok=True)
         im.save(ROOT / "docs" / "images" / "icon.png")
         save_tga(im, ROOT / "media" / "icon-list.tga")
-        save_tga(art(args.variant), ROOT / "media" / "icon.tga")
-        print("wrote docs/images/icon.png, media/icon-list.tga and media/icon.tga")
+        print("wrote docs/images/icon.png and media/icon-list.tga")
 
 
 if __name__ == "__main__":

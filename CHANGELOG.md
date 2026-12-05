@@ -1,10 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Optional minimap button,** off by default: tick **Show minimap button** in Esc > Options > AddOns > NoShopDot
-  (or type `/nsd minimap on`). Left-click it to open the options; Shift + right-click hides it again.
-
 ## 2.0.0
 
 First public release.
