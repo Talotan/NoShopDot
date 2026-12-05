@@ -12,6 +12,7 @@
 --       dbKey = "minimap",                  -- kit.db[dbKey] holds LibDBIcon's state ({ hide = false, ... });
 --                                           -- list it in the DB spec's keep so Reset all leaves it alone
 --       left = function() ... end,          -- left-click (default: kit.UI.ToggleSettings, else /name)
+--       leftHint = "<Left-click: open>",    -- optional: the left-click hint (default "<Left-click: options>")
 --       right = function() ... end,         -- optional right-click
 --       state = function() return "orbs on" end,   -- optional first tooltip line
 --       hints = { "<Right-click: turn orbs on/off>" },  -- extra hints (left-click and hide hints are added)
@@ -102,7 +103,7 @@ local function fillTooltip(tt)
             tt:AddLine(line, GREY, GREY, GREY)
         end
     end
-    tt:AddLine("<Left-click: options>", GREEN[1], GREEN[2], GREEN[3])
+    tt:AddLine(spec and spec.leftHint or "<Left-click: options>", GREEN[1], GREEN[2], GREEN[3])
     for _, hint in ipairs(spec and spec.hints or {}) do
         tt:AddLine(hint, GREEN[1], GREEN[2], GREEN[3])
     end

@@ -7,6 +7,7 @@
 --   /name help       the list
 --
 --   kit.InitSlash({ commands = { "/xporbs" }, open = function() ... end, test = function(args) ... end })
+--   spec.openHelp: what the bare command does, for help (default "open the options")
 --   kit.AddCommand("reset", "reset everything but positions", function(args) ... end)
 --
 -- Writes SLASH_<KEY>1.. and SlashCmdList.<KEY> (KEY = kit.id in capitals unless spec.key); list them in
@@ -26,7 +27,7 @@ end
 
 local function help()
     kit.Print("commands:")
-    kit.Print("  " .. first .. " - open the options")
+    kit.Print("  " .. first .. " - " .. (kit.slashSpec.openHelp or "open the options"))
     for _, name in ipairs(order) do
         kit.Print("  " .. first .. " " .. name .. " - " .. commands[name].help)
     end

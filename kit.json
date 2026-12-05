@@ -23,18 +23,18 @@
     "Kit/Events.lua": "5c2f02608beecb7dc9d96d44a08c4801a376fb29e9d5f9ec044c9f0d2394312d",
     "Kit/Kit.lua": "abd75e3d70daa9bd4fec87e2e149fd3f5725ffbe1b666387eac1c1d2c22f22e8",
     "Kit/Log.lua": "e9f23f762aecf513a6fe2e9a3353e34c3b1ae06a4c6677d4d0cc9f12587d9102",
-    "Kit/Minimap.lua": "156018555410d0a9cb3ef09863b42246e6974b08e79e19b18db6d0729ea4e5e9",
+    "Kit/Minimap.lua": "0920c6853c5e159f0e7b4adc0980f14eb1e0faf88884f1b5c92ce5f85f4af289",
     "Kit/Safe.lua": "e28b265de840b3bf21f4f257bc5a97cf311df2b8a5337d2706c1ee9898a49a30",
     "Kit/Secret.lua": "98204f556492a5e09927de63b2224497dcfb5205c9e6c4a41cc9b00be523c39f",
-    "Kit/Slash.lua": "f9043af1da2e682b20b0827f3caa9b617e3b9cdd5cd41441fe12eb56e78928db",
+    "Kit/Slash.lua": "6a2c36f3615da50b01606e943c6d83255ab56d90cff38477ef6e47fabf91dd31",
     "Kit/Status.lua": "3be676a42bbc7066fb0b2c87811e46a17987557fe399365e4d3fd0594a60984a",
-    "Kit/Templates.xml": "c2a1a20d89e087f506fa955cd1f4bb8e97782e2ae330f7e3835589bc2dfc6f87",
-    "Kit/UI.lua": "4baad3fcd00bcca8a79ea252583a99ea38d5aca1385a0735990d71f70e109966",
+    "Kit/Templates.xml": "b49998a63db75524eb79393e9647154696319e49bb328380cbea03f5c9370a3b",
+    "Kit/UI.lua": "1f1656244aef07b36bf2eaaab9c6215463573258ca948e724fed4391665ffeb2",
     "Kit/Window.lua": "8a4bc5c2e66e259db823695bc2c33af1dc80a67998ae7c310c92707d32bfac8e",
     "stylua.toml": "b0e865736d96e8bfa1761332f4f197425fced1ce0df49ec65ee4593a23337133",
-    "tests/kitharness/__init__.py": "24d26e6ba48f3c47d4dbd161035448ae2273569fc6e30d0c030a7b5ceff09a3f",
-    "tests/kitharness/check.py": "c95d11a8dd762d5e13adc6e33b616e6151e3c8b58bdd598ea386aace4ef67598",
+    "tests/kitharness/__init__.py": "9658ebc21337eaeb354f69442ef36c5ecde08218c8a7474a12d940876f85ebaa",
+    "tests/kitharness/check.py": "f40dbbc41b1757531c20458683330a4eda37bf46348db815d4f00ca376b9e8b5",
     "tests/kitharness/secret.lua": "35d8bf4f5b4989d4ea34597bfd48ccf50cb7ed00a3f9f90c654f9a514eda70f1",
-    "tests/kitharness/wowstub.lua": "863f9e9a51a3abbfb8fd63148d7395cb3e0af208464f8022ea0a54e4e38c5d90"
+    "tests/kitharness/wowstub.lua": "9a6a54203c4b9e75dbd641a2851492b6f67d66cd992d028038dda77466ee130f"
   }
 }
